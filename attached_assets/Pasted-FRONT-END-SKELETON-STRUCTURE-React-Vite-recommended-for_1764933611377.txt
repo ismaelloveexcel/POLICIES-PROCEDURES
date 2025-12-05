@@ -1,0 +1,261 @@
+FRONT-END SKELETON STRUCTURE
+
+(React + Vite recommended for speed and clarity)
+
+The structure has:
+
+Top Navigation Bar
+
+Left Sidebar
+
+Main Content Area with Cards
+
+Expandable Category Pages
+
+Placeholder for Workflow Module
+
+Everything is modular so you can add cards as needed.
+
+⭐ FOLDER / COMPONENTS STRUCTURE
+
+Use this layout in your src/ folder:
+
+src/
+  components/
+    Navbar.jsx
+    Sidebar.jsx
+    Card.jsx
+    SectionHeader.jsx
+  pages/
+    Home.jsx
+    Foundations.jsx
+    Lifecycle.jsx
+    Templates.jsx
+    Workflow.jsx
+  App.jsx
+  main.jsx
+
+⭐ THE SKELETON UI — CLEAN + CORPORATE + FLEXIBLE
+
+Below is the full front-end code skeleton.
+
+You can paste this directly into Replit (Vite + React) and it will render a professional, structured HR platform with placeholder cards.
+
+App.jsx
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+
+import Home from "./pages/Home";
+import Foundations from "./pages/Foundations";
+import Lifecycle from "./pages/Lifecycle";
+import Templates from "./pages/Templates";
+import Workflow from "./pages/Workflow";
+
+function App() {
+  return (
+    <Router>
+      <div className="app-container" style={{ display: "flex" }}>
+        <Sidebar />
+        <div style={{ flex: 1 }}>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/foundations" element={<Foundations />} />
+            <Route path="/lifecycle" element={<Lifecycle />} />
+            <Route path="/templates" element={<Templates />} />
+            <Route path="/workflow" element={<Workflow />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+
+Navbar.jsx
+export default function Navbar() {
+  return (
+    <div style={{
+      padding: "15px 20px",
+      borderBottom: "1px solid #ddd",
+      background: "#fff",
+      fontWeight: 600
+    }}>
+      Baynunah HR Governance Base
+    </div>
+  );
+}
+
+Sidebar.jsx
+import { Link } from "react-router-dom";
+
+export default function Sidebar() {
+  return (
+    <div style={{
+      width: "240px",
+      height: "100vh",
+      borderRight: "1px solid #ddd",
+      padding: "20px",
+      background: "#fafafa"
+    }}>
+      <h3 style={{ marginBottom: "20px" }}>Menu</h3>
+
+      <nav style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <Link to="/">Home</Link>
+        <Link to="/foundations">Foundations</Link>
+        <Link to="/lifecycle">Employee Lifecycle</Link>
+        <Link to="/templates">Templates & Forms</Link>
+        <Link to="/workflow">Policy Workflow</Link>
+      </nav>
+    </div>
+  );
+}
+
+Card.jsx
+export default function Card({ title, description }) {
+  return (
+    <div style={{
+      padding: "20px",
+      borderRadius: "12px",
+      background: "white",
+      border: "1px solid #eee",
+      width: "260px",
+      cursor: "pointer",
+      transition: "0.2s"
+    }}
+    onMouseEnter={e => e.currentTarget.style.transform = "scale(1.02)"}
+    onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+    >
+      <h3 style={{ marginBottom: "8px" }}>{title}</h3>
+      <p style={{ fontSize: "14px", color: "#555" }}>{description}</p>
+    </div>
+  );
+}
+
+⭐ PAGE: Home.jsx
+
+This is your “Bible landing page” with main category cards.
+
+import Card from "../components/Card";
+
+export default function Home() {
+  return (
+    <div style={{ padding: "30px" }}>
+      <h2>HR Governance Base</h2>
+      <p style={{ color: "#666", marginBottom: "30px" }}>
+        Centralized repository for HR policies, procedures, templates, and workflows.
+        This platform is being structured and expanded in phases.
+      </p>
+
+      <div style={{
+        display: "flex",
+        gap: "20px",
+        flexWrap: "wrap"
+      }}>
+        <Card title="Foundations" description="Structure, grading, governance, DAM, job families." />
+        <Card title="Employee Lifecycle" description="Recruitment to offboarding — all policies & SOPs." />
+        <Card title="Templates & Forms" description="Letters, forms, checklists, packs." />
+        <Card title="Workflow" description="Approval journey for policies and SOPs." />
+      </div>
+    </div>
+  );
+}
+
+⭐ PAGE: Foundations.jsx
+
+Shows placeholder sub-cards you will fill later.
+
+import Card from "../components/Card";
+
+export default function Foundations() {
+  return (
+    <div style={{ padding: "30px" }}>
+      <h2>Foundations</h2>
+      <p style={{ color: "#666", marginBottom: "30px" }}>
+        Core frameworks that define the HR structure.
+      </p>
+
+      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+        <Card title="Organisational Structure" description="Hierarchy, chart, reporting lines." />
+        <Card title="Workforce Grading & Compensation" description="Grades, salary bands, job families." />
+        <Card title="Decision Authority Matrix" description="Approval levels across functions." />
+        <Card title="HR Governance Framework" description="Definitions, policy ownership, review cycles." />
+      </div>
+    </div>
+  );
+}
+
+⭐ PAGE: Lifecycle.jsx
+
+Full employee-flow structure.
+
+import Card from "../components/Card";
+
+export default function Lifecycle() {
+  return (
+    <div style={{ padding: "30px" }}>
+      <h2>Employee Lifecycle</h2>
+      <p style={{ color: "#666", marginBottom: "30px" }}>
+        Policies and procedures arranged by employee journey.
+      </p>
+
+      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+        <Card title="Recruitment" description="Policies, forms, TA workflows." />
+        <Card title="Onboarding" description="Checklists, welcome pack, probation." />
+        <Card title="Employee Operations" description="Payroll, leaves, claims, HR letters, benefits." />
+        <Card title="Performance & Growth" description="Evaluations, promotions, training." />
+        <Card title="Employee Relations" description="Disciplinary & grievance procedures." />
+        <Card title="Offboarding" description="Resignation, clearance, settlement, exit process." />
+      </div>
+    </div>
+  );
+}
+
+⭐ PAGE: Templates.jsx
+import Card from "../components/Card";
+
+export default function Templates() {
+  return (
+    <div style={{ padding: "30px" }}>
+      <h2>Templates & Forms</h2>
+      <p style={{ color: "#666", marginBottom: "30px" }}>
+        All operational templates, forms, letters, and checklists.
+      </p>
+
+      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+        <Card title="Letters" description="Salary cert, employment letters, NOCs." />
+        <Card title="Forms" description="Leave forms, reimbursements, requests." />
+        <Card title="Checklists" description="Onboarding, offboarding, clearance." />
+        <Card title="Employee Packs" description="Onboarding kits, policy bundles." />
+      </div>
+    </div>
+  );
+}
+
+⭐ PAGE: Workflow.jsx
+export default function Workflow() {
+  return (
+    <div style={{ padding: "30px" }}>
+      <h2>Policy Workflow</h2>
+      <p style={{ color: "#666", marginBottom: "30px" }}>
+        Digital approval journey for policies and SOPs.
+        (Backend integration will come after UI approval.)
+      </p>
+
+      <div style={{
+        width: "100%",
+        padding: "30px",
+        border: "1px dashed #ccc",
+        borderRadius: "12px",
+        textAlign: "center",
+        color: "#888"
+      }}>
+        Workflow module placeholder.
+        <br />
+        Will include Policy Passes → Approval Timelines → Version History.
+      </div>
+    </div>
+  );
+}
